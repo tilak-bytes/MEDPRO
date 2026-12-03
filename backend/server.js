@@ -52,4 +52,8 @@ app.use((req, res) => {
   });
 });
 
-app.listen(port, () => console.log(`MEDPRO Server running on PORT ${port}`));
+if (!process.env.VERCEL) {
+  app.listen(port, () => console.log(`MEDPRO Server running on PORT ${port}`));
+}
+
+export default app;
