@@ -1,13 +1,16 @@
 import twilio from "twilio";
 
-const client = twilio(
-  process.env.TWILIO_ACCOUNT_SID,
-  process.env.TWILIO_AUTH_TOKEN
-);
+let client = null;
+if (process.env.SMS_ENABLED === "true") {
+  client = twilio(
+    process.env.TWILIO_ACCOUNT_SID,
+    process.env.TWILIO_AUTH_TOKEN
+  );
+}
 
 // ── send OTP via SMS using Twilio ────────────────────────────────
 export const sendOtpSms = async ({ phone, otp }) => {
-  if (process.env.SMS_ENABLED !== "true") {
+  if (process.env.SMS_ENABLED !== "true" || !client) {
     console.log(`[SMS DISABLED] OTP for ${phone}: ${otp}`);
     return;
   }
